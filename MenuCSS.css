@@ -4,7 +4,9 @@
    accessibile e micro-interazioni fluide.
    ======================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+/* I font sono caricati via <link rel="stylesheet"> in <head> (index.html):
+   evita il render-blocking dell'@import e include l'asse ital per il
+   corsivo reale (no corsivo sintetizzato). */
 
 /* ------------------------------------------------------------------------
    1. DESIGN TOKENS — un'unica fonte di verità per colori e tipografia.
@@ -40,10 +42,10 @@
 
     --fs-hero:   clamp(1.5rem, 4vw, 2rem);
     --fs-section:clamp(1.25rem, 3.2vw, 1.5rem);
-    --fs-sub:    1.05rem;
-    --fs-dish:   1rem;
-    --fs-body:   0.95rem;
-    --fs-small:  0.8rem;
+    --fs-sub:    1.125rem;
+    --fs-dish:   1.0625rem;  /* nome piatto e prezzo, leggermente sopra il corpo */
+    --fs-body:   1rem;       /* 16px minimo per il corpo */
+    --fs-small:  0.875rem;   /* 14px: soglia minima, mai sotto */
 
     --lh-body: 1.5;
 
@@ -139,16 +141,33 @@ h1, h2, h3, h4 { margin: 0; }
     margin: 0 auto var(--space-2);
 }
 
+/* Badge "Coperto": pillola informativa, coerente con la palette calda.
+   Chiara ma non competitiva con le card-portata (nessuna ombra/CTA). */
 .cover-charge {
     display: inline-flex;
-    gap: var(--space-1);
     align-items: baseline;
+    gap: var(--space-2);
     margin: 0;
-    font-family: var(--font-heading);
-    color: var(--color-primary);
-    font-size: var(--fs-sub);
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--color-surface-warm);
+    border: 2px solid var(--color-border-soft);
+    border-radius: 999px;
 }
-.cover-charge__price { font-weight: 700; color: var(--color-accent); }
+.cover-charge__label {
+    font-family: var(--font-body);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-primary);
+}
+.cover-charge__price {
+    font-family: var(--font-body);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+}
 
 /* ------------------------------------------------------------------------
    5. LAYOUT MENU
@@ -179,10 +198,6 @@ h1, h2, h3, h4 { margin: 0; }
                 color var(--dur-fast) var(--ease),
                 border-color var(--dur-fast) var(--ease);
 }
-.toolbar-btn:hover {
-    background: var(--color-surface-warm);
-    border-color: var(--color-border);
-}
 
 /* ------------------------------------------------------------------------
    6. ACCORDION — HEADER SEZIONE (pulsante)
@@ -208,13 +223,10 @@ h1, h2, h3, h4 { margin: 0; }
     padding: var(--space-2) var(--space-3);
     cursor: pointer;
     box-shadow: var(--shadow-sm);
+    -webkit-tap-highlight-color: transparent;
     transition: transform var(--dur-fast) var(--ease),
                 box-shadow var(--dur-fast) var(--ease),
                 background-color var(--dur-fast) var(--ease);
-}
-.section-toggle:hover {
-    box-shadow: var(--shadow-md);
-    background-color: #ffeec6;
 }
 /* Micro-interazione: leggera pressione al tap/click */
 .section-toggle:active { transform: scale(0.99); }
@@ -279,6 +291,7 @@ h1, h2, h3, h4 { margin: 0; }
 .dish {
     padding: var(--space-3);
     background-color: transparent;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color var(--dur-fast) var(--ease);
 }
 /* Separatore tra le righe (non sotto l'ultima) */
@@ -289,9 +302,9 @@ h1, h2, h3, h4 { margin: 0; }
 .dish:nth-child(even) {
     background-color: var(--color-surface-alt);
 }
-/* Hover/focus: evidenziazione della riga (niente sollevamento, che
-   spezzerebbe l'allineamento della card continua). */
-.dish:hover,
+/* Focus da tastiera: evidenziazione della riga sempre attiva (fuori dal
+   media query :hover, così l'accessibilità da tastiera non si perde).
+   L'hover è gestito più sotto solo su dispositivi con puntatore fine. */
 .dish:focus-within {
     background-color: var(--color-surface-warm);
 }
@@ -322,9 +335,11 @@ h4.dish__name { font-weight: 600; }
 }
 
 .dish__price {
-    font-weight: 600;
+    font-weight: 700;
     font-size: var(--fs-dish);
     color: var(--color-accent);
+    /* Cifre a larghezza fissa: si incolonnano lungo la card continua */
+    font-variant-numeric: tabular-nums;
     /* Il prezzo non va mai a capo né si restringe */
     white-space: nowrap;
     flex-shrink: 0;
@@ -334,7 +349,9 @@ h4.dish__name { font-weight: 600; }
 .dish__desc {
     margin: 0.4rem 0 0;
     color: var(--color-text-muted);
-    line-height: 1.45;
+    line-height: 1.5;
+    /* Evita parole orfane a fine riga su schermi stretti (fallback: ignorato) */
+    text-wrap: pretty;
 }
 .dish__desc--en { font-style: italic; color: var(--color-text-subtle); }
 
@@ -360,7 +377,7 @@ h4.dish__name { font-weight: 600; }
     letter-spacing: 0.5px;
     margin: var(--space-3) 0 var(--space-1);
 }
-.dish-subheading__price { font-size: var(--fs-body); color: var(--color-accent); }
+.dish-subheading__price { font-size: var(--fs-body); color: var(--color-accent); font-variant-numeric: tabular-nums; }
 
 .panel-note {
     margin: var(--space-2) 0 0;
@@ -398,12 +415,13 @@ h4.dish__name { font-weight: 600; }
     font-family: var(--font-heading);
     font-style: italic;
     color: var(--color-primary);
-    font-size: var(--fs-sub);
+    font-size: 1.05rem;   /* pin: resta identico nonostante il nuovo --fs-sub */
     line-height: 1.6;
 }
 .quote__author {
     display: block;
     margin-top: var(--space-1);
+    font-size: 0.95rem;   /* pin: resta identico nonostante il nuovo --fs-body */
     font-weight: 700;
     color: var(--color-primary);
 }
@@ -429,7 +447,37 @@ h4.dish__name { font-weight: 600; }
 }
 
 /* ------------------------------------------------------------------------
-   12. ACCESSIBILITÀ MOTION — rispetta chi preferisce animazioni ridotte
+   12. INPUT / PUNTATORE — comportamento touch vs mouse
+   ------------------------------------------------------------------------ */
+/* Hover solo dove esiste un puntatore fine (mouse/trackpad): evita gli
+   stati hover "appiccicati" dopo il tap su touch. Il :focus-within resta
+   fuori da qui, così la navigazione da tastiera mantiene l'evidenziazione. */
+@media (hover: hover) and (pointer: fine) {
+    .toolbar-btn:hover {
+        background: var(--color-surface-warm);
+        border-color: var(--color-border);
+    }
+    .section-toggle:hover {
+        box-shadow: var(--shadow-md);
+        background-color: #ffeec6;
+    }
+    .dish:hover {
+        background-color: var(--color-surface-warm);
+    }
+}
+
+/* Su dispositivi touch: niente selezione del testo toccando header o righe
+   (sembrava un bug). Su desktop la selezione resta attiva per copiare. */
+@media (pointer: coarse) {
+    .section-toggle,
+    .dish {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
+
+/* ------------------------------------------------------------------------
+   13. ACCESSIBILITÀ MOTION — rispetta chi preferisce animazioni ridotte
    ------------------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
     *,
