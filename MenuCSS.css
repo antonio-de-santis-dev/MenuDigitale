@@ -16,10 +16,12 @@
     --color-surface:       #fffefc;   /* card piatto */
     --color-surface-warm:  #fff2d6;   /* header sezione */
     --color-surface-soft:  #fff8ec;   /* logo / banner */
+    --color-surface-alt:   #fcf9f3;   /* riga alternata dentro la card-portata */
     --color-info-bg:       #fef8ed;
 
     --color-border:        #989265;
     --color-border-soft:   #d1bfa7;
+    --color-divider:       #ece2d0;   /* separatore tra le righe piatto */
 
     --color-primary:       #7b4f24;   /* marrone caldo dei titoli */
     --color-primary-strong:#4b3621;
@@ -28,7 +30,7 @@
 
     --color-text:          #3e3e3e;
     --color-text-muted:    #6a5849;
-    --color-text-subtle:   #8a7a6a;
+    --color-text-subtle:   #7a6a5b;   /* scurito da #8a7a6a per garantire AA anche su riga alternata (vedi .dish__desc--en / .dish__cellar) */
 
     --color-focus:         #7b4f24;   /* anello di focus visibile */
 
@@ -252,32 +254,46 @@ h1, h2, h3, h4 { margin: 0; }
 .section-panel[hidden] { display: none; }
 
 /* ------------------------------------------------------------------------
-   8. LISTA PIATTI / CARD
+   8. CARD-PORTATA CONTINUA (.dish-list) E RIGHE PIATTO (.dish)
    ------------------------------------------------------------------------ */
+/* La .dish-list è ora un'unica card continua: i piatti sono righe interne.
+   NB: usiamo margin-top (non padding-top) per lo stacco dall'header sezione,
+   così non si crea una striscia vuota dentro la card. overflow:hidden serve
+   a far combaciare lo sfondo delle righe con gli angoli arrotondati. */
 .dish-list {
     list-style: none;
     margin: 0;
+    margin-top: var(--space-2);
     padding: 0;
-    padding-top: var(--space-2);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
-}
-
-.dish {
+    gap: 0;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    padding: var(--space-3);
     box-shadow: var(--shadow-sm);
-    transition: transform var(--dur-fast) var(--ease),
-                box-shadow var(--dur-fast) var(--ease);
+    overflow: hidden;
 }
-/* Micro-interazione: la card si solleva leggermente al passaggio/tocco */
+
+/* Ogni piatto è una riga: niente bordo/ombra/raggio propri. */
+.dish {
+    padding: var(--space-3);
+    background-color: transparent;
+    transition: background-color var(--dur-fast) var(--ease);
+}
+/* Separatore tra le righe (non sotto l'ultima) */
+.dish:not(:last-child) {
+    border-bottom: 1px solid var(--color-divider);
+}
+/* Alternanza di colore molto tenue */
+.dish:nth-child(even) {
+    background-color: var(--color-surface-alt);
+}
+/* Hover/focus: evidenziazione della riga (niente sollevamento, che
+   spezzerebbe l'allineamento della card continua). */
 .dish:hover,
 .dish:focus-within {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    background-color: var(--color-surface-warm);
 }
 
 .dish__head {
