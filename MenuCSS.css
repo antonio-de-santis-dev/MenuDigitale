@@ -284,7 +284,7 @@ h1, h2, h3, h4 { margin: 0; }
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-2);
+    gap: 0.75rem;
 }
 .dish__head--sub { margin-top: 0.35rem; }
 
@@ -293,6 +293,9 @@ h1, h2, h3, h4 { margin: 0; }
     font-weight: 700;
     font-size: var(--fs-dish);
     color: var(--color-primary-strong);
+    /* Permette al nome di andare a capo senza spingere fuori il prezzo */
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 h4.dish__name { font-weight: 600; }
 
@@ -306,7 +309,9 @@ h4.dish__name { font-weight: 600; }
     font-weight: 600;
     font-size: var(--fs-dish);
     color: var(--color-accent);
+    /* Il prezzo non va mai a capo né si restringe */
     white-space: nowrap;
+    flex-shrink: 0;
 }
 .dish__unit { font-size: var(--fs-small); font-weight: 400; }
 
@@ -400,8 +405,9 @@ h4.dish__name { font-weight: 600; }
    11. RESPONSIVE
    ------------------------------------------------------------------------ */
 @media (max-width: 600px) {
-    .dish__head { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
-    .dish__head--sub { flex-direction: row; justify-content: space-between; width: 100%; }
+    /* Nome e prezzo restano sulla stessa riga anche su mobile:
+       il nome va a capo (min-width:0), il prezzo resta a destra (flex-shrink:0). */
+    .dish__head--sub { width: 100%; }
     .site-header__img { width: 100%; }
     .menu__toolbar { justify-content: center; }
 }
