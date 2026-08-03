@@ -202,7 +202,14 @@ h1, h2, h3, h4 { margin: 0; }
 /* ------------------------------------------------------------------------
    6. ACCORDION — HEADER SEZIONE (pulsante)
    ------------------------------------------------------------------------ */
-.menu-section { margin-top: var(--space-4); }
+/* La sezione porta l'UNICA ombra dell'insieme (header + pannello): evita
+   ombre sovrapposte sui punti di giunzione quando i blocchi si saldano.
+   Da chiusa avvolge il solo toggle arrotondato; da aperta l'intero blocco. */
+.menu-section {
+    margin-top: var(--space-4);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
 .menu-section:first-of-type { margin-top: var(--space-2); }
 
 .section-heading { font-weight: 400; }
@@ -222,11 +229,26 @@ h1, h2, h3, h4 { margin: 0; }
     border-radius: var(--radius-md);
     padding: var(--space-2) var(--space-3);
     cursor: pointer;
-    box-shadow: var(--shadow-sm);
     -webkit-tap-highlight-color: transparent;
     transition: transform var(--dur-fast) var(--ease),
                 box-shadow var(--dur-fast) var(--ease),
-                background-color var(--dur-fast) var(--ease);
+                background-color var(--dur-fast) var(--ease),
+                border-radius var(--dur-fast) var(--ease) var(--dur-panel);
+}
+/* A sezione APERTA il toggle squadra il bordo inferiore e si salda alla card
+   sottostante. In CHIUSURA il raggio torna arrotondato solo DOPO che il
+   pannello ha finito di comprimersi (transition-delay = durata pannello):
+   JS imposta aria-expanded="false" subito, così si evita lo scatto. */
+.section-toggle[aria-expanded="true"] {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    transition-delay: 0s;   /* apertura: squadra immediatamente */
+}
+/* Se il pannello inizia con una nota (es. "Sotto prenotazione") non c'è una
+   card da saldare: il toggle resta arrotondato anche da aperto. */
+.menu-section:has(.section-panel__inner > .panel-note:first-child) .section-toggle[aria-expanded="true"] {
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
 }
 /* Micro-interazione: leggera pressione al tap/click */
 .section-toggle:active { transform: scale(0.99); }
@@ -275,16 +297,40 @@ h1, h2, h3, h4 { margin: 0; }
 .dish-list {
     list-style: none;
     margin: 0;
-    margin-top: var(--space-2);
+    margin-top: var(--space-4);   /* ritmo TRA gruppi consecutivi */
     padding: 0;
     display: flex;
     flex-direction: column;
     gap: 0;
     background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
+    /* 2px come il toggle: i bordi laterali si allineano al pixel quando i
+       blocchi si saldano. L'ombra è sulla .menu-section, non qui. */
+    border: 2px solid var(--color-border);
     border-radius: var(--radius-sm);
-    box-shadow: var(--shadow-sm);
     overflow: hidden;
+}
+
+/* --- SALDATURE (continuità verticale del blocco) --- */
+
+/* PRIMO blocco del pannello -> si attacca all'header portata.
+   Caso single-list: la .dish-list è essa stessa .section-panel__inner.
+   Caso multi-list: primo figlio-CARD del wrapper (dish-list o fascia).
+   Una .panel-note iniziale è esclusa: resta fuori con il suo spazio. */
+.section-panel > .dish-list,
+.section-panel__inner:not(.dish-list) > .dish-list:first-child,
+.section-panel__inner:not(.dish-list) > .dish-subheading:first-child {
+    margin-top: 0;
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+}
+
+/* La lista che segue una fascia sottotitolo -> si attacca alla fascia. */
+.dish-subheading + .dish-list {
+    margin-top: 0;
+    border-top: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
 }
 
 /* Ogni piatto è una riga: niente bordo/ombra/raggio propri. */
@@ -368,6 +414,7 @@ h4.dish__name { font-weight: 600; }
 /* ------------------------------------------------------------------------
    9. SOTTOTITOLI (vini, dolci, amari) e note di pannello
    ------------------------------------------------------------------------ */
+/* Fascia di testata: cappello della card che segue, non un titolo sospeso. */
 .dish-subheading {
     font-family: var(--font-heading);
     font-size: var(--fs-sub);
@@ -375,9 +422,20 @@ h4.dish__name { font-weight: 600; }
     color: var(--color-primary);
     text-align: center;
     letter-spacing: 0.5px;
-    margin: var(--space-3) 0 var(--space-1);
+    margin: var(--space-4) 0 0;   /* stacco dal gruppo precedente; nulla sotto */
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface-warm);
+    border: 2px solid var(--color-border);
+    border-bottom: 1px solid var(--color-divider);  /* giunzione con le righe */
+    border-top-left-radius: var(--radius-sm);
+    border-top-right-radius: var(--radius-sm);
 }
-.dish-subheading__price { font-size: var(--fs-body); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.dish-subheading__price {
+    margin-left: 0.4em;
+    font-size: var(--fs-body);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+}
 
 .panel-note {
     margin: var(--space-2) 0 0;
@@ -458,8 +516,12 @@ h4.dish__name { font-weight: 600; }
         border-color: var(--color-border);
     }
     .section-toggle:hover {
-        box-shadow: var(--shadow-md);
         background-color: #ffeec6;
+    }
+    /* Il rialzo su hover solo a sezione chiusa: da aperta il toggle è saldato
+       alla card e un'ombra alla giunzione risulterebbe sporca. */
+    .section-toggle[aria-expanded="false"]:hover {
+        box-shadow: var(--shadow-md);
     }
     .dish:hover {
         background-color: var(--color-surface-warm);
@@ -484,6 +546,7 @@ h4.dish__name { font-weight: 600; }
     *::before,
     *::after {
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;   /* neutralizza il delay del raggio toggle */
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
