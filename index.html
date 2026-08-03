@@ -2,337 +2,455 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu Agriturismo La Moró</title>
+    <meta name="description" content="Menu digitale dell'Agriturismo La Moró: antipasti, primi, secondi, contorni, vini e dolci fatti in casa con prodotti freschi della nostra azienda.">
+    <meta name="theme-color" content="#fff2d6">
+    <title>Menu · Agriturismo La Moró</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="MenuCSS.css">
 </head>
 <body>
 
-    <div class="Logo"><img src="Logo.png" alt="Logo Agriturismo La Moró" class="Imag" width="452" height="190"></div>
+    <!-- Skip link: consente agli utenti da tastiera/screen reader di saltare al menu -->
+    <a class="skip-link" href="#menu">Vai al menu</a>
 
-    <main>
+    <header class="site-header">
+        <div class="site-header__logo">
+            <img src="Logo.png" alt="Agriturismo La Moró" class="site-header__img" width="452" height="190" loading="eager" decoding="async">
+        </div>
+        <p class="cover-charge">
+            <span>Coperto</span>
+            <span class="cover-charge__price">€ 2,00</span>
+        </p>
+    </header>
 
-        <!-- COPERTO -->
-        <div class="Riquadro"><div class="portata"><h2 class="Tipo">Coperto - € 2,00</h2></div></div>
+    <main id="menu" class="menu">
+
+        <div class="menu__toolbar">
+            <h1 class="visually-hidden">Menu Agriturismo La Moró</h1>
+            <button type="button" class="toolbar-btn" data-accordion-action="expand">Apri tutto</button>
+            <button type="button" class="toolbar-btn" data-accordion-action="collapse">Chiudi tutto</button>
+        </div>
 
         <!-- ============ ANTIPASTI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">ANTIPASTI</h2> <img class="freca" src="FreccaMenu.png" width="40" height="40"></div></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Antipasto casereccio</h4> <h4 class="prezzo">€ 11,00</h4></div>
-                <p class="Desc">verdure miste coltivate in azienda</p>
-                <p class="Desc">Homemade appetizer with seasonal vegetables</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Frittini Misti*</h4> <h4 class="prezzo">€ 9,00</h4></div>
-                <p class="Desc">pittule, crocchette di patate, polpette di melanzane</p>
-                <p class="Desc">Mixed fried: pittule, potato croquettes and eggplant balls</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Formaggi Misti</h4> <h4 class="prezzo">€ 9,50</h4></div>
-                <p class="Desc">Cheese appetizer</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Bruschetta</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">con pomodori e rucola</p>
-                <p class="Desc">With tomatoes and arugula</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Friselle</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">con pomodori e rucola</p>
-                <p class="Desc">With tomatoes and arugula</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Burrata</h4> <h4 class="prezzo">€ 7,00</h4></div>
-                <p class="Desc">con pomodorini</p>
-                <p class="Desc">With cherry tomatoes</p></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-antipasti" aria-expanded="false" aria-controls="panel-antipasti">
+                    <span class="section-toggle__title">Antipasti</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-antipasti" role="region" aria-labelledby="tab-antipasti" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Antipasto casereccio</h3> <span class="dish__price">€ 11,00</span></div>
+                        <p class="dish__desc">verdure miste coltivate in azienda</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Homemade appetizer with seasonal vegetables</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Frittini Misti<span class="mark" aria-hidden="true">*</span></h3> <span class="dish__price">€ 9,00</span></div>
+                        <p class="dish__desc">pittule, crocchette di patate, polpette di melanzane</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Mixed fried: pittule, potato croquettes and eggplant balls</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Formaggi Misti</h3> <span class="dish__price">€ 9,50</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Cheese appetizer</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Bruschetta</h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc">con pomodori e rucola</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With tomatoes and arugula</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Friselle</h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc">con pomodori e rucola</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With tomatoes and arugula</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Burrata</h3> <span class="dish__price">€ 7,00</span></div>
+                        <p class="dish__desc">con pomodorini</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With cherry tomatoes</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- ============ PRIMI PIATTI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">PRIMI PIATTI</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Orecchiette con cime di rapa*</h4> <h4 class="prezzo">€ 10,00</h4></div>
-                <p class="Desc">Orecchiette pasta with turnip tops</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Cavatelli con salsiccia e melanzane</h4> <h4 class="prezzo">€ 9,00</h4></div>
-                <p class="Desc">Cavatelli with sauce, sausage and eggplant</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Maccheroni alla contadina</h4> <h4 class="prezzo">€ 9,00</h4></div>
-                <p class="Desc">pancetta, rucola e pomodori a pezzi</p>
-                <p class="Desc">Maccheroni with sauce, pancetta and arugula</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Sagne al sugo fresco</h4> <h4 class="prezzo">€ 9,00</h4></div>
-                <p class="Desc">ricotta forte, portata a parte</p>
-                <p class="Desc">Sagne with sauce</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Pancotto salentino</h4> <h4 class="prezzo">€ 8,50</h4></div>
-                <p class="Desc">crostini di pane, rape, fagioli ed alloro</p>
-                <p class="Desc">With crostini, turnips and beans</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Ciciri e tria</h4> <h4 class="prezzo">€ 9,00</h4></div>
-                <p class="Desc">pasta fresca con ceci e pasta fritta</p>
-                <p class="Desc">Pasta with chickpeas and fried pasta</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Parmigiana di melanzane</h4> <h4 class="prezzo">€ 11,00</h4></div>
-                <p class="Desc">melanzane, sugo, basilico, provolone</p>
-                <p class="Desc">With eggplant, sauce, basil and provola</p></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-primi" aria-expanded="false" aria-controls="panel-primi">
+                    <span class="section-toggle__title">Primi Piatti</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-primi" role="region" aria-labelledby="tab-primi" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Orecchiette con cime di rapa<span class="mark" aria-hidden="true">*</span></h3> <span class="dish__price">€ 10,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Orecchiette pasta with turnip tops</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Cavatelli con salsiccia e melanzane</h3> <span class="dish__price">€ 9,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Cavatelli with sauce, sausage and eggplant</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Maccheroni alla contadina</h3> <span class="dish__price">€ 9,00</span></div>
+                        <p class="dish__desc">pancetta, rucola e pomodori a pezzi</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Maccheroni with sauce, pancetta and arugula</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Sagne al sugo fresco</h3> <span class="dish__price">€ 9,00</span></div>
+                        <p class="dish__desc">ricotta forte, portata a parte</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Sagne with sauce</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Pancotto salentino</h3> <span class="dish__price">€ 8,50</span></div>
+                        <p class="dish__desc">crostini di pane, rape, fagioli ed alloro</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With crostini, turnips and beans</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Ciciri e tria</h3> <span class="dish__price">€ 9,00</span></div>
+                        <p class="dish__desc">pasta fresca con ceci e pasta fritta</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Pasta with chickpeas and fried pasta</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Parmigiana di melanzane</h3> <span class="dish__price">€ 11,00</span></div>
+                        <p class="dish__desc">melanzane, sugo, basilico, provolone</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With eggplant, sauce, basil and provola</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- ============ SECONDI PIATTI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">SECONDI PIATTI</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Bistecca di vitello</h4> <h4 class="prezzo">€ 15,00</h4></div>
-                <p class="Desc">Veal steak</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Bombette di cavallo</h4> <h4 class="prezzo">€ 12,00</h4></div>
-                <p class="Desc">provola piccante, pepe, rucola e coppa</p>
-                <p class="Desc">With spicy provola, pepper, arugula and coppa</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Bombette di maiale</h4> <h4 class="prezzo">€ 11,00</h4></div>
-                <p class="Desc">pepe, provola piccante, rucola e speck</p>
-                <p class="Desc">With pepper, spicy provola, arugula and speck</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Grigliata mista di maiale</h4> <h4 class="prezzo">€ 13,00</h4></div>
-                <p class="Desc">bistecca, salsiccia, pancetta</p>
-                <p class="Desc">With pancetta, pork steak and sausage</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Salsiccia</h4> <h4 class="prezzo">€ 8,50</h4></div>
-                <p class="Desc">maiale e vitello</p>
-                <p class="Desc">Sausage</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Hamburger</h4> <h4 class="prezzo">€ 7,50</h4></div>
-                <p class="Desc">Misto: maiale e vitello</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Spiedini</h4> <h4 class="prezzo">€ 8,00</h4></div>
-                <p class="Desc">pollo, maiale, salsiccia, peperoni ed alloro</p>
-                <p class="Desc">Meat skewers</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Coscia e sovracoscia di pollo</h4> <h4 class="prezzo">€ 11,00</h4></div>
-                <p class="Desc">sale e rosmarino</p>
-                <p class="Desc">Chicken thigh and drumstick</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Maxi grigliata (per 2 ps)</h4> <h4 class="prezzo">€ 34,00</h4></div>
-                <p class="Desc">bistecca di maiale, spiedini, bombetta di maiale, salsiccia e pancetta</p>
-                <p class="Desc">+ un contorno a scelta (patatine o insalata)<br>
-                For 2 people with pork steak, meat skewers, pork bombette, sausage and pancetta + chips or salad</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Tagliata di pollo</h4> <h4 class="prezzo">€ 15,00</h4></div>
-                <p class="Desc">con pomodorini, grana e rucola</p>
-                <p class="Desc">Sliced chicken with cherry tomatoes, arugula and grana cheese</p></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-secondi" aria-expanded="false" aria-controls="panel-secondi">
+                    <span class="section-toggle__title">Secondi Piatti</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-secondi" role="region" aria-labelledby="tab-secondi" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Bistecca di vitello</h3> <span class="dish__price">€ 15,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Veal steak</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Bombette di cavallo</h3> <span class="dish__price">€ 12,00</span></div>
+                        <p class="dish__desc">provola piccante, pepe, rucola e coppa</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With spicy provola, pepper, arugula and coppa</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Bombette di maiale</h3> <span class="dish__price">€ 11,00</span></div>
+                        <p class="dish__desc">pepe, provola piccante, rucola e speck</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With pepper, spicy provola, arugula and speck</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Grigliata mista di maiale</h3> <span class="dish__price">€ 13,00</span></div>
+                        <p class="dish__desc">bistecca, salsiccia, pancetta</p>
+                        <p class="dish__desc dish__desc--en" lang="en">With pancetta, pork steak and sausage</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Salsiccia</h3> <span class="dish__price">€ 8,50</span></div>
+                        <p class="dish__desc">maiale e vitello</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Sausage</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Hamburger</h3> <span class="dish__price">€ 7,50</span></div>
+                        <p class="dish__desc">Misto: maiale e vitello</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Spiedini</h3> <span class="dish__price">€ 8,00</span></div>
+                        <p class="dish__desc">pollo, maiale, salsiccia, peperoni ed alloro</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Meat skewers</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Coscia e sovracoscia di pollo</h3> <span class="dish__price">€ 11,00</span></div>
+                        <p class="dish__desc">sale e rosmarino</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Chicken thigh and drumstick</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Maxi grigliata <span class="dish__note-inline">(per 2 persone)</span></h3> <span class="dish__price">€ 34,00</span></div>
+                        <p class="dish__desc">bistecca di maiale, spiedini, bombetta di maiale, salsiccia e pancetta + un contorno a scelta (patatine o insalata)</p>
+                        <p class="dish__desc dish__desc--en" lang="en">For 2 people with pork steak, meat skewers, pork bombette, sausage and pancetta + chips or salad</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Tagliata di pollo</h3> <span class="dish__price">€ 15,00</span></div>
+                        <p class="dish__desc">con pomodorini, grana e rucola</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Sliced chicken with cherry tomatoes, arugula and grana cheese</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- ============ CONTORNI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">CONTORNI</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Insalata verde</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">Green salad</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Insalata di pomodori</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">Tomato salad</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Insalata mista</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">pomodori, insalata verde, rucola</p>
-                <p class="Desc">Mixed salad with tomatoes, green salad and arugula</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Patatine fritte*</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">French fries</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Verdure grigliate</h4> <h4 class="prezzo">€ 6,00</h4></div>
-                <p class="Desc">Grilled vegetables</p></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-contorni" aria-expanded="false" aria-controls="panel-contorni">
+                    <span class="section-toggle__title">Contorni</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-contorni" role="region" aria-labelledby="tab-contorni" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Insalata verde</h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Green salad</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Insalata di pomodori</h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Tomato salad</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Insalata mista</h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc">pomodori, insalata verde, rucola</p>
+                        <p class="dish__desc dish__desc--en" lang="en">Mixed salad with tomatoes, green salad and arugula</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Patatine fritte<span class="mark" aria-hidden="true">*</span></h3> <span class="dish__price">€ 4,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">French fries</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Verdure grigliate</h3> <span class="dish__price">€ 6,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Grilled vegetables</p>
+                    </li>
+                </ul>
+            </div>
         </section>
 
         <!-- ============ BEVANDE ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">BEVANDE</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Vino della casa rosso/rosato/bianco</h4></div>
-                <p class="Desc">House wine</p>
-                <div class="cibo"><h4 class="Piatto">1lt</h4> <h4 class="prezzo">€ 10,00</h4></div>
-                <div class="cibo"><h4 class="Piatto">500ml</h4> <h4 class="prezzo">€ 6,50</h4></div>
-                <div class="cibo"><h4 class="Piatto">250ml</h4> <h4 class="prezzo">€ 5,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Coca Cola / Fanta</h4> <h4 class="prezzo">€ 3,00</h4></div>
-                <p class="Desc">in lattina</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Acqua naturale/frizzante</h4> <h4 class="prezzo">€ 2,00</h4></div>
-                <p class="Desc">Water</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Birra 33cl</h4> <h4 class="prezzo">€ 3,00</h4></div>
-                <div class="cibo"><h4 class="Piatto">Beck's / Heineken</h4></div></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-bevande" aria-expanded="false" aria-controls="panel-bevande">
+                    <span class="section-toggle__title">Bevande</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-bevande" role="region" aria-labelledby="tab-bevande" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Vino della casa <span class="dish__note-inline">rosso / rosato / bianco</span></h3></div>
+                        <p class="dish__desc dish__desc--en" lang="en">House wine</p>
+                        <div class="dish__head dish__head--sub"><span class="dish__name">1 lt</span> <span class="dish__price">€ 10,00</span></div>
+                        <div class="dish__head dish__head--sub"><span class="dish__name">500 ml</span> <span class="dish__price">€ 6,50</span></div>
+                        <div class="dish__head dish__head--sub"><span class="dish__name">250 ml</span> <span class="dish__price">€ 5,00</span></div>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Coca Cola / Fanta</h3> <span class="dish__price">€ 3,00</span></div>
+                        <p class="dish__desc">in lattina</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Acqua naturale / frizzante</h3> <span class="dish__price">€ 2,00</span></div>
+                        <p class="dish__desc dish__desc--en" lang="en">Water</p>
+                    </li>
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Birra 33 cl <span class="dish__note-inline">Beck's / Heineken</span></h3> <span class="dish__price">€ 3,00</span></div>
+                    </li>
+                </ul>
+            </div>
         </section>
 
-        <!-- ============ CARTA DEI VINI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">VINI IN BOTTIGLIA</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
+        <!-- ============ VINI IN BOTTIGLIA ============ -->
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-vini" aria-expanded="false" aria-controls="panel-vini">
+                    <span class="section-toggle__title">Vini in bottiglia</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-vini" role="region" aria-labelledby="tab-vini" hidden>
+                <div class="section-panel__inner">
 
-            <article class="article">
+                    <h3 class="dish-subheading">Vini Rossi</h3>
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Medaglione Negroamaro Rosso Salento IGP 75 cl</h4> <span class="dish__price">€ 15,00</span></div>
+                            <p class="dish__desc">13,5% vol.</p>
+                            <p class="dish__cellar">Cantina Leone de Castris</p>
+                        </li>
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Talò Primitivo di Manduria DOP 75 cl</h4> <span class="dish__price">€ 18,00</span></div>
+                            <p class="dish__desc">14% vol.</p>
+                            <p class="dish__cellar">Cantina San Marzano Vini</p>
+                        </li>
+                    </ul>
 
-                <!-- VINI ROSSI -->
-                <h3 class="sottotitolo-vino">VINI ROSSI</h3>
+                    <h3 class="dish-subheading">Vini Rosati</h3>
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Five Roses Salento IGP, Negroamaro e Malvasia Nera 75 cl</h4> <span class="dish__price">€ 20,00</span></div>
+                            <p class="dish__desc">12% vol.</p>
+                            <p class="dish__cellar">Cantina Leone de Castris</p>
+                        </li>
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Tramari Rosé di Primitivo IGP 75 cl</h4> <span class="dish__price">€ 16,00</span></div>
+                            <p class="dish__desc">12,50% vol.</p>
+                            <p class="dish__cellar">Cantina San Marzano Vini</p>
+                        </li>
+                    </ul>
 
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Medaglione Negroamaro Rosso Salento IGP 75cl</h4> <h4 class="prezzo">€ 15,00</h4></div>
-                <p class="Desc">13,5% vol.</p>
-                <p class="cantina">Cantina Leone de Castris</p></div>
+                    <h3 class="dish-subheading">Vini Bianchi</h3>
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Il Pumo Bianco Frizzante IGP 75 cl</h4> <span class="dish__price">€ 15,00</span></div>
+                            <p class="dish__desc">12,50% vol.</p>
+                            <p class="dish__cellar">Cantina San Marzano Vini</p>
+                        </li>
+                    </ul>
 
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Talò Primitivo di Manduria DOP 75cl</h4> <h4 class="prezzo">€ 18,00</h4></div>
-                <p class="Desc">14% vol.</p>
-                <p class="cantina">Cantina San Marzano Vini</p></div>
+                    <h3 class="dish-subheading">Bollicine</h3>
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Ferrari Brut Spumante 75 cl</h4> <span class="dish__price">€ 35,00</span></div>
+                        </li>
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Martini Asti Spumante 75 cl</h4> <span class="dish__price">€ 15,00</span></div>
+                        </li>
+                    </ul>
 
-                <!-- VINI ROSATO -->
-                <h3 class="sottotitolo-vino">VINI ROSATI</h3>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Five Roses Salento IGP, Negroamaro e Malvasia Nera 75cl</h4> <h4 class="prezzo">€ 20,00</h4></div>
-                <p class="Desc">12% vol.</p>
-                <p class="cantina">Cantina Leone de Castris</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Tramari Rosé di Primitivo IGP 75cl</h4> <h4 class="prezzo">€ 16,00</h4></div>
-                <p class="Desc">12,50% vol.</p>
-                <p class="cantina">Cantina San Marzano Vini</p></div>
-
-                <!-- VINI BIANCHI -->
-                <h3 class="sottotitolo-vino">VINI BIANCHI</h3>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Il Pumo Bianco Frizzante IGP 75cl</h4> <h4 class="prezzo">€ 15,00</h4></div>
-                <p class="Desc">12,50% vol.</p>
-                <p class="cantina">Cantina San Marzano Vini</p></div>
-
-                <!-- BOLLICINE -->
-                <h3 class="sottotitolo-vino">BOLLICINE</h3>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Ferrari Brut Spumante 75cl</h4> <h4 class="prezzo">€ 35,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Martini Asti Spumante 75cl</h4> <h4 class="prezzo">€ 15,00</h4></div></div>
-
-            </article>
+                </div>
+            </div>
         </section>
 
         <!-- ============ DOLCI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">DOLCI</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-dolci" aria-expanded="false" aria-controls="panel-dolci">
+                    <span class="section-toggle__title">Dolci</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-dolci" role="region" aria-labelledby="tab-dolci" hidden>
+                <div class="section-panel__inner">
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h3 class="dish__name">Spumone gelato</h3> <span class="dish__price">€ 4,50</span></div>
+                            <p class="dish__desc">nocciola e cioccolato</p>
+                        </li>
+                    </ul>
 
-            <article class="article">
+                    <h3 class="dish-subheading">Dolci fatti in casa</h3>
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Crostata con marmellata</h4> <span class="dish__price">€ 4,00</span></div>
+                            <p class="dish__desc">marmellata del giorno</p>
+                        </li>
+                        <li class="dish">
+                            <div class="dish__head"><h4 class="dish__name">Cheese Cake</h4> <span class="dish__price">€ 5,00</span></div>
+                        </li>
+                    </ul>
 
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Spumone gelato</h4> <h4 class="prezzo">€ 4,50</h4></div>
-                <p class="Desc">nocciola e cioccolato</p></div>
-
-                <div class="portata"><h3 class="Desc2">Dolci fatti in casa:</h3></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Crostata con marmellata</h4> <h4 class="prezzo">€ 4,00</h4></div>
-                <p class="Desc">marmellata del giorno</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Cheese Cake</h4> <h4 class="prezzo">€ 5,00</h4></div></div>
-
-                <div class="portata"><h3 class="Desc2">(Per i dolci rivolgersi sempre al cameriere)</h3></div>
-
-            </article>
+                    <p class="panel-note">Per i dolci rivolgersi sempre al cameriere.</p>
+                </div>
+            </div>
         </section>
 
         <!-- ============ AMARI ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">AMARI</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-amari" aria-expanded="false" aria-controls="panel-amari">
+                    <span class="section-toggle__title">Amari</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-amari" role="region" aria-labelledby="tab-amari" hidden>
+                <div class="section-panel__inner">
+                    <ul class="dish-list">
+                        <li class="dish">
+                            <div class="dish__head"><h3 class="dish__name">Grappa</h3> <span class="dish__price">€ 5,00</span></div>
+                        </li>
+                    </ul>
 
-            <article class="article">
+                    <h3 class="dish-subheading">Prodotti in azienda <span class="dish-subheading__price">€ 4,00</span></h3>
+                    <ul class="dish-list">
+                        <li class="dish"><div class="dish__head"><h4 class="dish__name">Limoncello</h4> <span class="dish__price">€ 4,00</span></div></li>
+                        <li class="dish"><div class="dish__head"><h4 class="dish__name">Nocino</h4> <span class="dish__price">€ 4,00</span></div></li>
+                        <li class="dish"><div class="dish__head"><h4 class="dish__name">Albicocchino</h4> <span class="dish__price">€ 4,00</span></div></li>
+                        <li class="dish"><div class="dish__head"><h4 class="dish__name">Finocchietto</h4> <span class="dish__price">€ 4,00</span></div></li>
+                        <li class="dish"><div class="dish__head"><h4 class="dish__name">Liquore alle erbe</h4> <span class="dish__price">€ 4,00</span></div></li>
+                    </ul>
 
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Grappa</h4> <h4 class="prezzo">€ 5,00</h4></div></div>
-
-                <div class="portata"><h3 class="Desc2">Prodotti in azienda: - € 4,00</h3></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Limoncello</h4> <h4 class="prezzo">€ 4,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Nocino</h4> <h4 class="prezzo">€ 4,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Albicocchino</h4> <h4 class="prezzo">€ 4,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Finocchietto</h4> <h4 class="prezzo">€ 4,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Liquore alle erbe</h4> <h4 class="prezzo">€ 4,00</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Caffè</h4> <h4 class="prezzo">€ 1,50</h4></div></div>
-
-            </article>
+                    <ul class="dish-list">
+                        <li class="dish"><div class="dish__head"><h3 class="dish__name">Caffè</h3> <span class="dish__price">€ 1,50</span></div></li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <!-- ============ SOTTO PRENOTAZIONE ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">SOTTO PRENOTAZIONE</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div>
-            <h3 class="Desc2">da richiedere 24h prima - porzioni minime 4</h3></div>
-
-            <article class="article">
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Agnello</h4> <h4 class="prezzo">€ 15,00 a porzione</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Pollo ruspante</h4> <h4 class="prezzo">€ 15,00 a porzione</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Coniglio</h4> <h4 class="prezzo">€ 13,00 a porzione</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Pezzetti di cavallo</h4> <h4 class="prezzo">€ 14,00 a porzione</h4></div></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Bruscatizzi</h4> <h4 class="prezzo">€ 13,00</h4></div>
-                <p class="Desc">interiora di agnello</p>
-                <p class="Desc">Lamb offal</p></div>
-
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Municeddhe</h4> <h4 class="prezzo">€ 11,00</h4></div>
-                <p class="Desc">lumache di terra</p>
-                <p class="Desc">Land snails</p></div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-prenotazione" aria-expanded="false" aria-controls="panel-prenotazione">
+                    <span class="section-toggle__title">Sotto prenotazione</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-prenotazione" role="region" aria-labelledby="tab-prenotazione" hidden>
+                <div class="section-panel__inner">
+                    <p class="panel-note">Da richiedere 24h prima · porzioni minime 4.</p>
+                    <ul class="dish-list">
+                        <li class="dish"><div class="dish__head"><h3 class="dish__name">Agnello</h3> <span class="dish__price">€ 15,00 <span class="dish__unit">a porzione</span></span></div></li>
+                        <li class="dish"><div class="dish__head"><h3 class="dish__name">Pollo ruspante</h3> <span class="dish__price">€ 15,00 <span class="dish__unit">a porzione</span></span></div></li>
+                        <li class="dish"><div class="dish__head"><h3 class="dish__name">Coniglio</h3> <span class="dish__price">€ 13,00 <span class="dish__unit">a porzione</span></span></div></li>
+                        <li class="dish"><div class="dish__head"><h3 class="dish__name">Pezzetti di cavallo</h3> <span class="dish__price">€ 14,00 <span class="dish__unit">a porzione</span></span></div></li>
+                        <li class="dish">
+                            <div class="dish__head"><h3 class="dish__name">Bruscatizzi</h3> <span class="dish__price">€ 13,00</span></div>
+                            <p class="dish__desc">interiora di agnello</p>
+                            <p class="dish__desc dish__desc--en" lang="en">Lamb offal</p>
+                        </li>
+                        <li class="dish">
+                            <div class="dish__head"><h3 class="dish__name">Municeddhe</h3> <span class="dish__price">€ 11,00</span></div>
+                            <p class="dish__desc">lumache di terra</p>
+                            <p class="dish__desc dish__desc--en" lang="en">Land snails</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </section>
 
         <!-- ============ VENDITA AL DETTAGLIO ============ -->
-        <section>
-            <div class="Riquadro"><div class="portata"><h2 class="Tipo">VENDITA AL DETTAGLIO</h2> <img src="FreccaMenu.png" width="40" height="40" class="freca"></div></div>
-
-            <article class="article">
-                <div class="CARD"><div class="cibo"><h4 class="Piatto">Liquori fatti in casa (500 ml)</h4> <h4 class="prezzo">€ 15,00</h4></div></div>
-            </article>
-        </section>
-
-        <!-- ============ INFO E FOOTER ============ -->
-        <section>
-            <article>
-                <br>
-                <div class="Info">
-                    Tutti i nostri piatti sono rigorosamente preparati al momento e cucinati utilizzando solo
-                    ingredienti freschi provenienti dalle coltivazioni della nostra azienda.
-                </div>
-                <br>
-                <div class="Info1">
-                    Per intolleranze e/o allergie richiedere il foglio degli ingredienti al cameriere<br>
-                    *materia prima surgelata all'origine
-                </div>
-
-                <div class="citazione">
-                    "Uno non può pensare bene, amare bene, dormire bene, se non ha mangiato bene"
-                    <span class="autore">Virginia Woolf</span>
-                </div>
-
-                <div class="grazie">GRAZIE PER AVERCI SCELTO!</div>
-
-            </article>
+        <section class="menu-section">
+            <h2 class="section-heading">
+                <button type="button" class="section-toggle" id="tab-dettaglio" aria-expanded="false" aria-controls="panel-dettaglio">
+                    <span class="section-toggle__title">Vendita al dettaglio</span>
+                    <svg class="section-toggle__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+            </h2>
+            <div class="section-panel" id="panel-dettaglio" role="region" aria-labelledby="tab-dettaglio" hidden>
+                <ul class="dish-list section-panel__inner">
+                    <li class="dish">
+                        <div class="dish__head"><h3 class="dish__name">Liquori fatti in casa <span class="dish__note-inline">(500 ml)</span></h3> <span class="dish__price">€ 15,00</span></div>
+                    </li>
+                </ul>
+            </div>
         </section>
 
     </main>
 
-    <script src="MenuJS.js"></script>
+    <!-- ============ INFO E FOOTER ============ -->
+    <footer class="site-footer">
+        <p class="site-footer__info">
+            Tutti i nostri piatti sono rigorosamente preparati al momento e cucinati utilizzando solo
+            ingredienti freschi provenienti dalle coltivazioni della nostra azienda.
+        </p>
+        <p class="site-footer__info site-footer__info--allergy">
+            Per intolleranze e/o allergie richiedere il foglio degli ingredienti al cameriere.<br>
+            <span class="mark" aria-hidden="true">*</span> materia prima surgelata all'origine.
+        </p>
+
+        <figure class="quote">
+            <blockquote>
+                «Uno non può pensare bene, amare bene, dormire bene, se non ha mangiato bene»
+            </blockquote>
+            <figcaption class="quote__author">Virginia Woolf</figcaption>
+        </figure>
+
+        <p class="thanks">Grazie per averci scelto!</p>
+    </footer>
+
+    <script src="MenuJS.js" defer></script>
 
 </body>
 </html>
